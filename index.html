@@ -81,9 +81,11 @@
     smc: ["Your free SMC cheat sheet", "BOS, CHoCH, order blocks, FVGs, liquidity sweeps and premium/discount, each with a picture. It's waiting for you on our Telegram."],
     sessions: ["Your free gold sessions & news cheat sheet", "Every session, kill zone and big US news release in SA time, and how gold tends to react. It's waiting for you on our Telegram."],
     journal: ["Your free trading journal template", "A spreadsheet that works out your R, win rate, monthly results and costliest mistakes. It's waiting for you on our Telegram."],
-    calc: ["Free lot size calculator", "Send your balance, risk % and stop distance, get the right lot size for gold. It lives in our Telegram bot."]
+    calc: ["Free lot size calculator", "Send your balance, risk % and stop distance, get the right lot size for gold. It lives in our Telegram bot."],
+    answer: ["The answer is on our Telegram", "What happened next, and why, is posted in the free JCKL Trading channel, with a short lesson every day."]
   };
-  var WORDS = { plan: "plan", smc: "smc", sessions: "sessions", journal: "journal", calc: "calculator" };
+  var WORDS = { plan: "plan", smc: "smc", sessions: "sessions", journal: "journal", calc: "calculator", answer: "free" };
+  var CHANNEL = "jckl_trading";   // "what happened next?" answers live in the channel, not the bot
   var asked = (qs.get("gift") || qs.get("g") || "").toLowerCase();
   var menu = !GIFTS[asked];          // the bio link: let them pick
   var gift = menu ? "plan" : asked;
@@ -101,6 +103,12 @@
   var start = gift + "_" + src;
   var https = "https://t.me/" + BOT + "?start=" + start;
   var tg = "tg://resolve?domain=" + BOT + "&start=" + start;
+  if (gift === "answer") {
+    https = "https://t.me/" + CHANNEL;
+    tg = "tg://resolve?domain=" + CHANNEL;
+    var card = document.getElementById("word").parentNode;
+    card.innerHTML = "No luck? Open Telegram and search <code>@" + CHANNEL + "</code>.";
+  }
 
   var ua = navigator.userAgent || "";
   var app = /musical_ly|BytedanceWebview|TikTok|trill/i.test(ua) ? "TikTok"
@@ -132,12 +140,12 @@
   }
 
   if (menu) {   // one button per freebie; this page again with ?gift=, which takes it from there
-    var LABELS = { plan: "📄 Trading plan template", smc: "📐 SMC cheat sheet", sessions: "🕒 Sessions & news cheat sheet",
+    var LABELS = { answer: "🔎 What happened next? See the answer", plan: "📄 Trading plan template", smc: "📐 SMC cheat sheet", sessions: "🕒 Sessions & news cheat sheet",
                    journal: "📒 Trading journal template", calc: "🧮 Lot size calculator" };
     var box = document.getElementById("menu");
     Object.keys(LABELS).forEach(function (k) {
       var a = document.createElement("a");
-      a.className = "btn " + (k === "plan" ? "tg" : "alt");
+      a.className = "btn " + (k === "answer" ? "tg" : "alt");
       a.textContent = LABELS[k];
       a.href = location.pathname + "?src=" + encodeURIComponent(src) + "&gift=" + k + (app ? "" : "&go=1");
       box.appendChild(a);
@@ -157,7 +165,7 @@
     var esc = document.getElementById("escape");
     esc.href = escapeHref();
     // Android: straight into the Telegram app is often allowed; offer it as the main button
-    if (android) go.href = "intent://resolve?domain=" + BOT + "&start=" + start +
+    if (android) go.href = "intent://resolve?domain=" + (gift === "answer" ? CHANNEL : BOT + "&start=" + start) +
                            "#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=" +
                            encodeURIComponent(https) + ";end";
     // try once automatically
