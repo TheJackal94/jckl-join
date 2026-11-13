@@ -104,8 +104,8 @@
   var https = "https://t.me/" + BOT + "?start=" + start;
   var tg = "tg://resolve?domain=" + BOT + "&start=" + start;
   if (gift === "answer") {
-    https = "https://t.me/" + CHANNEL;
-    tg = "tg://resolve?domain=" + CHANNEL;
+    https = "https://t.me/+-yz32iNbZq4zZThk";   // named invite link "bio page": each join shows where it came from
+    tg = "tg://join?invite=-yz32iNbZq4zZThk";
     var card = document.getElementById("word").parentNode;
     card.innerHTML = "No luck? Open Telegram and search <code>@" + CHANNEL + "</code>.";
   }
@@ -165,7 +165,7 @@
     var esc = document.getElementById("escape");
     esc.href = escapeHref();
     // Android: straight into the Telegram app is often allowed; offer it as the main button
-    if (android) go.href = "intent://resolve?domain=" + (gift === "answer" ? CHANNEL : BOT + "&start=" + start) +
+    if (android) go.href = (gift === "answer" ? "intent://join?invite=-yz32iNbZq4zZThk" : "intent://resolve?domain=" + BOT + "&start=" + start) +
                            "#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=" +
                            encodeURIComponent(https) + ";end";
     // try once automatically
