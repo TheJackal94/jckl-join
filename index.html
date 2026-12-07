@@ -82,9 +82,10 @@
     sessions: ["Your free gold sessions & news cheat sheet", "Every session, kill zone and big US news release in SA time, and how gold tends to react. It's waiting for you on our Telegram."],
     journal: ["Your free trading journal template", "A spreadsheet that works out your R, win rate, monthly results and costliest mistakes. It's waiting for you on our Telegram."],
     calc: ["Free lot size calculator", "Send your balance, risk % and stop distance, get the right lot size for gold. It lives in our Telegram bot."],
+    vp: ["Free VP Levels indicator", "Last week's, yesterday's and today's POC, value area high and low on your TradingView chart, drawn for you. The bot sends the link and setup steps on Telegram."],
     answer: ["The answer is on our Telegram", "What happened next, and why, is posted in the free JCKL Trading channel, with a short lesson every day."]
   };
-  var WORDS = { plan: "plan", smc: "smc", sessions: "sessions", journal: "journal", calc: "calculator", answer: "free" };
+  var WORDS = { plan: "plan", smc: "smc", sessions: "sessions", journal: "journal", calc: "calculator", vp: "vp", answer: "free" };
   var CHANNEL = "jckl_trading";   // "what happened next?" answers live in the channel, not the bot
   var asked = (qs.get("gift") || qs.get("g") || "").toLowerCase();
   var menu = !GIFTS[asked];          // the bio link: let them pick
@@ -141,7 +142,7 @@
 
   if (menu) {   // one button per freebie; this page again with ?gift=, which takes it from there
     var LABELS = { answer: "🔎 What happened next? See the answer", plan: "📄 Trading plan template", smc: "📐 SMC cheat sheet", sessions: "🕒 Sessions & news cheat sheet",
-                   journal: "📒 Trading journal template", calc: "🧮 Lot size calculator" };
+                   journal: "📒 Trading journal template", calc: "🧮 Lot size calculator", vp: "📊 VP Levels indicator (TradingView)" };
     var box = document.getElementById("menu");
     Object.keys(LABELS).forEach(function (k) {
       var a = document.createElement("a");
